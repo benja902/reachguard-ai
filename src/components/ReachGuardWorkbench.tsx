@@ -53,6 +53,45 @@ function verdictBadgeClass(verdict: ExposureVerdict): string {
   }
 }
 
+function renderFormattedInline(line: string): React.ReactNode[] {
+  const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**')) {
+      return <strong key={i}>{tok.slice(2, -2)}</strong>;
+    }
+    if (tok.startsWith('`') && tok.endsWith('`')) {
+      return (
+        <code key={i} className="rg-inline-code">
+          {tok.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{tok}</React.Fragment>;
+  });
+}
+
+function renderMarkdownBlocks(text: string): React.ReactNode {
+  const lines = text.split(/\r?\n/);
+  return lines.map((rawLine, idx) => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) return <div key={idx} style={{ height: 6 }} />;
+    const bulletMatch = trimmed.match(/^[-*]\s+(.*)$/);
+    if (bulletMatch) {
+      return (
+        <div key={idx} style={{ display: 'flex', gap: 7, marginTop: 3 }}>
+          <span style={{ color: 'var(--accent-cobalt)', fontWeight: 700 }}>•</span>
+          <span>{renderFormattedInline(bulletMatch[1])}</span>
+        </div>
+      );
+    }
+    return (
+      <div key={idx} style={{ marginTop: idx > 0 ? 3 : 0 }}>
+        {renderFormattedInline(rawLine)}
+      </div>
+    );
+  });
+}
+
 export default function ReachGuardWorkbench() {
   const [activeTab, setActiveTab] = useState<'workbench' | 'benchmark'>('workbench');
   const [sourceMode, setSourceMode] = useState<'corpus' | 'github'>('corpus');
@@ -586,9 +625,10 @@ export default function ReachGuardWorkbench() {
               </section>
             )}
 
-            {/* Active Run Inspection: Left = Adversarial Evidence & Patches, Right = Sentry Trace Waterfall + Multi-Turn Conversations */}
+            {/* Active Run Inspection: Left = Adversarial Evidence & Patches + Quota Architecture, Right = Sentry Trace Waterfall + Multi-Turn Conversations */}
             {displayedAudit && (
               <div className="rg-results-grid">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                 <section className="rg-panel" aria-labelledby="findings-heading">
                   <div className="rg-panel-header">
                     <h2 id="findings-heading" className="rg-panel-title">
@@ -727,6 +767,88 @@ export default function ReachGuardWorkbench() {
                     ))
                   )}
                 </section>
+
+                <section className="rg-panel" aria-labelledby="quota-arch-heading">
+                  <div className="rg-panel-header">
+                    <h2 id="quota-arch-heading" className="rg-panel-title">
+                      $0 Free-Tier Quota Sharding &amp; Distributed MCP Summary
+                    </h2>
+                  </div>
+                  <div
+                    className="tabular"
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(2, 1fr)',
+                      gap: 10,
+                      fontSize: '0.83rem',
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 8,
+                        background: '#f7f9fc',
+                        border: '1px solid var(--line-hairline)',
+                      }}
+                    >
+                      <div style={{ color: 'var(--ink-muted)', fontSize: '0.75rem' }}>
+                        Cloudflare Workers AI Neurons
+                      </div>
+                      <div className="mono" style={{ fontWeight: 700, marginTop: 2 }}>
+                        {displayedAudit.telemetry.cloudflareNeurons} Neurons / 10,000 daily free
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 8,
+                        background: '#f7f9fc',
+                        border: '1px solid var(--line-hairline)',
+                      }}
+                    >
+                      <div style={{ color: 'var(--ink-muted)', fontSize: '0.75rem' }}>
+                        Groq Peak 8,000-TPM Bucket Load
+                      </div>
+                      <div className="mono" style={{ fontWeight: 700, marginTop: 2 }}>
+                        {displayedAudit.telemetry.groqPeakTpmUtilizationPct}% peak ·{' '}
+                        {displayedAudit.telemetry.rateLimitFallbackCount} spillovers
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 8,
+                        background: '#f7f9fc',
+                        border: '1px solid var(--line-hairline)',
+                      }}
+                    >
+                      <div style={{ color: 'var(--ink-muted)', fontSize: '0.75rem' }}>
+                        StreamableHTTP MCP Calls
+                      </div>
+                      <div className="mono" style={{ fontWeight: 700, marginTop: 2 }}>
+                        {displayedAudit.telemetry.mcpHttpCalls} JSON-RPC spans (mcp.server)
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 8,
+                        background: '#f7f9fc',
+                        border: '1px solid var(--line-hairline)',
+                      }}
+                    >
+                      <div style={{ color: 'var(--ink-muted)', fontSize: '0.75rem' }}>
+                        Input / Output / Reasoning Tokens
+                      </div>
+                      <div className="mono" style={{ fontWeight: 700, marginTop: 2 }}>
+                        {displayedAudit.telemetry.inputTokens} in ·{' '}
+                        {displayedAudit.telemetry.outputTokens} out (
+                        {displayedAudit.telemetry.reasoningTokens} think)
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                   {/* Live Sentry Telemetry & Span Waterfall Panel */}
@@ -913,7 +1035,7 @@ export default function ReachGuardWorkbench() {
                                 <div style={{ marginTop: 4 }}>{m.reasoning}</div>
                               </details>
                             )}
-                            <div style={{ whiteSpace: 'pre-wrap' }}>{m.content}</div>
+                            <div>{renderMarkdownBlocks(m.content)}</div>
                             {m.traceId && (
                               <div
                                 className="mono"
