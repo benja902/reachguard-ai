@@ -4,6 +4,11 @@
 
 Built on a strict **$0.00 free-tier infrastructure budget** by sharding open-weight inference workloads across **Cloudflare Workers AI** (`@cf/zai-org/glm-4.7-flash`, `@cf/google/gemma-4-26b-a4b-it`) and **Groq** (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) while querying live **Google OSV.dev**, **npm Registry**, and **GitHub REST APIs**.
 
+- **Live Zero-Login Workbench:** https://reachguard-ai.vercel.app
+- **1080p Video Walkthrough (YouTube):** https://youtu.be/WvLXu0QxN3M
+- **StreamableHTTP MCP Server:** https://reachguard-ai.vercel.app/api/mcp
+- **DEV.to Challenge Post:** https://dev.to/benja902/one-delivery-one-snapshot-3mhn
+
 ---
 
 ## Why ReachGuard AI Exists
