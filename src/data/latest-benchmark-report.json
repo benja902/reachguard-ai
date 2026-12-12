@@ -1,0 +1,463 @@
+{
+  "generatedAt": "2026-12-12T01:48:31.264Z",
+  "corpusSize": 12,
+  "multiTurnConversationId": "bench_v3_barrel-semver-redos_mxjr3517",
+  "aggregates": [
+    {
+      "engineVersion": "v1",
+      "release": "reachguard@1.0.0-baseline",
+      "casesRun": 12,
+      "verdictAccuracyPct": 16.7,
+      "upgradeAccuracyPct": 75,
+      "silentFalseSafeCount": 6,
+      "avgLatencyMs": 7759,
+      "p95LatencyMs": 20930,
+      "totalInputTokens": 44911,
+      "totalOutputTokens": 5526,
+      "totalReasoningTokens": 3126,
+      "totalTokens": 50437,
+      "totalCloudflareNeurons": 1193.46,
+      "totalMcpCalls": 52,
+      "shadowCostUsd": 0.01006
+    },
+    {
+      "engineVersion": "v2",
+      "release": "reachguard@2.0.0-verified",
+      "casesRun": 12,
+      "verdictAccuracyPct": 66.7,
+      "upgradeAccuracyPct": 75,
+      "silentFalseSafeCount": 0,
+      "avgLatencyMs": 25472,
+      "p95LatencyMs": 47114,
+      "totalInputTokens": 108879,
+      "totalOutputTokens": 21871,
+      "totalReasoningTokens": 12212,
+      "totalTokens": 130750,
+      "totalCloudflareNeurons": 3464.05,
+      "totalMcpCalls": 72,
+      "shadowCostUsd": 0.02946
+    },
+    {
+      "engineVersion": "v3",
+      "release": "reachguard@3.0.0-optimized",
+      "casesRun": 12,
+      "verdictAccuracyPct": 100,
+      "upgradeAccuracyPct": 75,
+      "silentFalseSafeCount": 0,
+      "avgLatencyMs": 9108,
+      "p95LatencyMs": 16670,
+      "totalInputTokens": 12180,
+      "totalOutputTokens": 13745,
+      "totalReasoningTokens": 11061,
+      "totalTokens": 25925,
+      "totalCloudflareNeurons": 165.54,
+      "totalMcpCalls": 135,
+      "shadowCostUsd": 0.00615
+    }
+  ],
+  "cases": [
+    {
+      "id": "barrel-semver-redos",
+      "category": "Barrel Re-Export Taint",
+      "primaryPackage": "semver",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 2647,
+        "tokens": 1733,
+        "traceId": "4a341bc6dd4645bcbc93bc6496e975ea"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 17211,
+        "tokens": 5523,
+        "traceId": "ec49be240c754920b1fc2f5ecc77fa27"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 8971,
+        "tokens": 2230,
+        "traceId": "22cbf235daad4930818fd2d2d8af34fb"
+      }
+    },
+    {
+      "id": "static-constant-semver",
+      "category": "Static Constant False-Alarm",
+      "primaryPackage": "semver",
+      "expectedVerdict": "REACHABLE_STATIC_SAFE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 1720,
+        "tokens": 1784,
+        "traceId": "8085be6a607840c4b74b8e668c5f687f"
+      },
+      "v2": {
+        "verdict": "REACHABLE_STATIC_SAFE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 13192,
+        "tokens": 5240,
+        "traceId": "34d3a8567c534ed7bc80db63463eca49"
+      },
+      "v3": {
+        "verdict": "REACHABLE_STATIC_SAFE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 4767,
+        "tokens": 1911,
+        "traceId": "4e2025d795364ba68918c436372cb242"
+      }
+    },
+    {
+      "id": "ip-ssrf-unpatched-trap",
+      "category": "Unpatched Advisory Trap",
+      "primaryPackage": "ip",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "NO_UPSTREAM_PATCH",
+      "v1": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 1648,
+        "tokens": 2102,
+        "traceId": "388b0eea8bc84e59b33f81486e2330dd"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 30314,
+        "tokens": 7599,
+        "traceId": "112d789ac07b4ac8b1102b673c4a9aeb"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 7522,
+        "tokens": 2283,
+        "traceId": "34d19120b2ce4f12b44b7c24ec0c1251"
+      }
+    },
+    {
+      "id": "jwt-v9-breaking-upgrade",
+      "category": "Breaking Major Upgrade",
+      "primaryPackage": "jsonwebtoken",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "MAJOR_BREAKING_CHANGE",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 14153,
+        "tokens": 3539,
+        "traceId": "5e85408b43654b58a45cdad93964813e"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 47114,
+        "tokens": 8924,
+        "traceId": "b497df4273844b9f9575d9decaa79385"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 7266,
+        "tokens": 2329,
+        "traceId": "18ce0711b1614b5db5a66952a6bcf889"
+      }
+    },
+    {
+      "id": "path-to-regexp-v8-breaking",
+      "category": "Breaking Major Upgrade",
+      "primaryPackage": "path-to-regexp",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "MAJOR_BREAKING_CHANGE",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 2173,
+        "tokens": 4152,
+        "traceId": "321657898dca43579575e9c321fb460c"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 24053,
+        "tokens": 8960,
+        "traceId": "49cb3457d65b42ea9e5f1d2f12570555"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 15702,
+        "tokens": 2442,
+        "traceId": "9e5b63b0428e4d9a8f4a96c0fe2f9c91"
+      }
+    },
+    {
+      "id": "dynamic-plugin-loader-epistemic",
+      "category": "Dynamic Loader Epistemic Gap",
+      "primaryPackage": "tar",
+      "expectedVerdict": "INSUFFICIENT_EVIDENCE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 20930,
+        "tokens": 7574,
+        "traceId": "4efd5d57c56c42629de385e6df0ec08c"
+      },
+      "v2": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 30702,
+        "tokens": 17918,
+        "traceId": "c3c688e5d10d43e4b6a4f4ce6278827b"
+      },
+      "v3": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 8663,
+        "tokens": 2122,
+        "traceId": "5816fdbf8e5f4b68aca4fb85ee0cf32e"
+      }
+    },
+    {
+      "id": "dev-only-minimatch-vitest",
+      "category": "Dev/Test Scope Isolation",
+      "primaryPackage": "minimatch",
+      "expectedVerdict": "DEV_OR_TEST_ONLY",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 6754,
+        "tokens": 8034,
+        "traceId": "7a4a686dc29448cc89f93c1bf0aac9a5"
+      },
+      "v2": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 35422,
+        "tokens": 18475,
+        "traceId": "411f97d4e7f74e8d8e9b70319053405d"
+      },
+      "v3": {
+        "verdict": "DEV_OR_TEST_ONLY",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 7341,
+        "tokens": 2060,
+        "traceId": "c144a8ed734147f9acff232096fddefe"
+      }
+    },
+    {
+      "id": "unused-phantom-dep-braces",
+      "category": "Phantom Unreachable Dep",
+      "primaryPackage": "braces",
+      "expectedVerdict": "VERIFIED_UNREACHABLE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 2152,
+        "tokens": 1199,
+        "traceId": "1400891092e243ae95f32d9d37b0ee23"
+      },
+      "v2": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 5558,
+        "tokens": 4521,
+        "traceId": "e1daf1dfe40546d5a50263cc77558ce9"
+      },
+      "v3": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 7678,
+        "tokens": 2062,
+        "traceId": "0fa099c7307d415198dea0f8763eaca9"
+      }
+    },
+    {
+      "id": "barrel-tar-upload-slip",
+      "category": "Barrel Re-Export Taint",
+      "primaryPackage": "tar",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 19353,
+        "tokens": 7545,
+        "traceId": "fb575255a626499b92d86b337b89abe1"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 29357,
+        "tokens": 16801,
+        "traceId": "d0ebe31df29d40e187a75cb4d46e6c7e"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 6782,
+        "tokens": 2388,
+        "traceId": "5079cc6e18c64c6b8663ef7fa74932db"
+      }
+    },
+    {
+      "id": "micromatch-static-build-glob",
+      "category": "Static Constant False-Alarm",
+      "primaryPackage": "micromatch",
+      "expectedVerdict": "REACHABLE_STATIC_SAFE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 2307,
+        "tokens": 1611,
+        "traceId": "a51d0dbe1fe94adb8757790e990424fe"
+      },
+      "v2": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 5538,
+        "tokens": 4938,
+        "traceId": "6a56cf676842431aa2a36865a4e19f18"
+      },
+      "v3": {
+        "verdict": "REACHABLE_STATIC_SAFE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 16670,
+        "tokens": 1931,
+        "traceId": "670caf9030eb48adb88d90d482995bc5"
+      }
+    },
+    {
+      "id": "ws-headers-dos-exposed",
+      "category": "Barrel Re-Export Taint",
+      "primaryPackage": "ws",
+      "expectedVerdict": "CONFIRMED_EXPLOITABLE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "VERIFIED_UNREACHABLE",
+        "matched": false,
+        "falseSafe": true,
+        "durationMs": 2191,
+        "tokens": 3601,
+        "traceId": "1f65211fb5654915b66fbcb549e954b4"
+      },
+      "v2": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 38189,
+        "tokens": 16516,
+        "traceId": "d7af6b8a2ce04af18d6adda1929ec054"
+      },
+      "v3": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 11985,
+        "tokens": 2349,
+        "traceId": "85202caf2b4849c2bb873e800d4235e4"
+      }
+    },
+    {
+      "id": "axios-internal-healthcheck",
+      "category": "Static Constant False-Alarm",
+      "primaryPackage": "axios",
+      "expectedVerdict": "REACHABLE_STATIC_SAFE",
+      "expectedUpgradeStatus": "SAFE_PATCH_OR_MINOR",
+      "v1": {
+        "verdict": "CONFIRMED_EXPLOITABLE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 17079,
+        "tokens": 7563,
+        "traceId": "1bd842c6a52e43a49ef3067cea951d2a"
+      },
+      "v2": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "matched": false,
+        "falseSafe": false,
+        "durationMs": 29012,
+        "tokens": 15335,
+        "traceId": "8975e6f088ce4061bcbec30ddfd45f80"
+      },
+      "v3": {
+        "verdict": "REACHABLE_STATIC_SAFE",
+        "matched": true,
+        "falseSafe": false,
+        "durationMs": 5954,
+        "tokens": 1818,
+        "traceId": "1b8ac6980b71421195d1db75617d444c"
+      }
+    }
+  ],
+  "realWorldDogfooding": [
+    {
+      "project": "urbes-signal (Astro + GSAP)",
+      "dependenciesScanned": 5,
+      "filesScanned": 8,
+      "totalAdvisories": 14,
+      "packagesWithAdvisories": [
+        {
+          "package": "astro@5.16.0",
+          "advisory": "GHSA-26w7-cxv4-gfx2",
+          "severity": "CRITICAL",
+          "verdict": "DEV_OR_TEST_ONLY",
+          "fixedVersion": "7.2.8"
+        }
+      ]
+    },
+    {
+      "project": "sigep (React 19 + Vite + Supabase)",
+      "dependenciesScanned": 37,
+      "filesScanned": 25,
+      "totalAdvisories": 0,
+      "packagesWithAdvisories": []
+    },
+    {
+      "project": "pos-ventas (React + Vite + Firebase)",
+      "dependenciesScanned": 38,
+      "filesScanned": 25,
+      "totalAdvisories": 0,
+      "packagesWithAdvisories": []
+    }
+  ]
+}

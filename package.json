@@ -1,0 +1,35 @@
+{
+  "name": "reachguard-ai",
+  "version": "3.0.0",
+  "private": false,
+  "description": "Self-verifying multi-agent JS/TS vulnerability exploitability & breaking-change auditor instrumented with Sentry Agent Tracing and MCP distributed tracing.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --port 3040",
+    "build": "next build",
+    "start": "next start --port 3040",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "benchmark:sentry": "tsx scripts/run-sentry-benchmarks.ts",
+    "mcp:standalone": "tsx scripts/standalone-mcp-server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "@sentry/nextjs": "latest",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "semver": "^7.7.2",
+    "typescript": "^5.8.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/semver": "^7.7.0",
+    "tsx": "^4.19.4",
+    "vitest": "^3.1.4"
+  }
+}
